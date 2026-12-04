@@ -17,10 +17,33 @@ def rank_jobs(
             job["preferred_skills"]
         )
 
+        matched_required = len(
+            result["matched_required_skills"]
+        )
+
+        total_required = len(
+            job["required_skills"]
+        )
+
+        matched_preferred = len(
+            result["matched_preferred_skills"]
+        )
+
+        total_preferred = len(
+            job["preferred_skills"]
+        )
+
+        match_summary = (
+            f"Matched {matched_required}/{total_required} "
+            f"required skills and "
+            f"{matched_preferred}/{total_preferred} "
+            f"preferred skills."
+        )
+
         ranked_jobs.append({
-            "job_id": job["job_id"],
-            "title": job["title"],
-            **result
+            **job,
+            **result,
+            "match_summary": match_summary
         })
 
     ranked_jobs.sort(

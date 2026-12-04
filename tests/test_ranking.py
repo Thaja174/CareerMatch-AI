@@ -75,5 +75,56 @@ class TestJobRanking(unittest.TestCase):
         self.assertEqual(len(results), 3)
 
 
+    def test_preserves_original_job_metadata(self):
+        jobs = [{
+            "job_id": "T001",
+            "title": "Python Intern",
+            "description": "Build Python applications",
+            "required_skills": ["Python"],
+            "preferred_skills": ["FastAPI"],
+            "company": "Test Company",
+            "location": "Remote",
+            "work_mode": "remote"
+        }]
+
+        results = rank_jobs(
+            ["Python"],
+            jobs
+        )
+
+        self.assertEqual(
+            results[0]["description"],
+            "Build Python applications"
+        )
+
+        self.assertEqual(
+            results[0]["company"],
+            "Test Company"
+        )
+
+        self.assertEqual(
+            results[0]["work_mode"],
+            "remote"
+        )
+
+    def test_includes_match_summary(self):
+        jobs = [{
+            "job_id": "T001",
+            "title": "Python Intern",
+            "required_skills": ["Python", "SQL"],
+            "preferred_skills": ["FastAPI"]
+        }]
+
+        results = rank_jobs(
+            ["Python"],
+            jobs
+        )
+
+        self.assertEqual(
+            results[0]["match_summary"],
+            "Matched 1/2 required skills and 0/1 preferred skills."
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
