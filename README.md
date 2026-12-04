@@ -32,9 +32,26 @@ signals to retrieve, rank, and explain job recommendations.
 
 ## Project Status
 
-Currently in Phase 0: Product Definition and Environment Setup.
+### Implemented
+- Skill normalization
+- Required and preferred skill matching
+- Weighted baseline job scoring
+- Job ranking and top-K results
+- JSON job dataset loading and validation
+- Integrated recommendation pipeline
+- 28 passing unit tests
 
-No recommendation engine or API has been implemented yet.
+### In Progress
+- Improving the job and candidate data models
+- Preparing for semantic search
+
+### Planned
+- Text embeddings
+- Semantic retrieval
+- Hybrid ranking
+- Recommendation explanations
+- FastAPI REST API
+- Evaluation against a relevance benchmark
 
 ## Dataset
 

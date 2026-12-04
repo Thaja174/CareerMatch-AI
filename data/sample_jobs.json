@@ -1,0 +1,75 @@
+
+[
+  {
+    "job_id": "J001",
+    "title": "AI Engineering Intern",
+    "description": "Build AI-powered applications, semantic search, and recommendation systems.",
+    "required_skills": ["Python", "Machine Learning"],
+    "preferred_skills": ["FastAPI", "SQL"],
+    "experience_level": "intern",
+    "role_category": "AI Engineering",
+    "location": "Bengaluru",
+    "work_mode": "remote",
+    "company": "Synthetic Tech A"
+  },
+  {
+    "job_id": "J002",
+    "title": "Backend Developer Intern",
+    "description": "Develop REST APIs and backend services for web applications.",
+    "required_skills": ["Python", "SQL"],
+    "preferred_skills": ["FastAPI", "Git"],
+    "experience_level": "intern",
+    "role_category": "Backend Development",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Tech B"
+  },
+  {
+    "job_id": "J003",
+    "title": "Data Analyst Intern",
+    "description": "Analyze datasets, create reports, and extract business insights.",
+    "required_skills": ["Python", "SQL", "Statistics"],
+    "preferred_skills": ["Pandas", "Power BI"],
+    "experience_level": "intern",
+    "role_category": "Data Analytics",
+    "location": "Coimbatore",
+    "work_mode": "onsite",
+    "company": "Synthetic Tech C"
+  },
+  {
+    "job_id": "J004",
+    "title": "Machine Learning Intern",
+    "description": "Explore machine learning models, data preprocessing, and predictive analytics.",
+    "required_skills": ["Python", "Machine Learning"],
+    "preferred_skills": ["NumPy", "Pandas"],
+    "experience_level": "intern",
+    "role_category": "Machine Learning",
+    "location": "Chennai",
+    "work_mode": "hybrid",
+    "company": "Synthetic Tech D"
+  },
+  {
+    "job_id": "J005",
+    "title": "Java Backend Intern",
+    "description": "Implement backend services and database integrations using Java.",
+    "required_skills": ["Java", "SQL"],
+    "preferred_skills": ["Spring Boot", "Git"],
+    "experience_level": "intern",
+    "role_category": "Backend Development",
+    "location": "Bengaluru",
+    "work_mode": "onsite",
+    "company": "Synthetic Tech E"
+  },
+  {
+    "job_id": "J006",
+    "title": "Software Engineering Intern",
+    "description": "Develop software features, write tests, and collaborate on application development.",
+    "required_skills": ["Python", "Git", "Data Structures"],
+    "preferred_skills": ["SQL", "FastAPI"],
+    "experience_level": "intern",
+    "role_category": "Software Engineering",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Tech F"
+  }
+]
