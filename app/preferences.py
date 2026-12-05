@@ -7,10 +7,9 @@ def evaluate_preferences(
     job: dict
 ) -> dict:
 
-    job_role = job["role_category"].strip().lower()
-    job_work_mode = job["work_mode"].strip().lower()
-    job_location = job["location"].strip().lower()
-
+    job_role = job.get("role_category", "").strip().lower()
+    job_work_mode = job.get("work_mode", "").strip().lower()
+    job_location = job.get("location", "").strip().lower()
     # Hard constraint filtering
 
     if candidate.required_work_mode is not None:
