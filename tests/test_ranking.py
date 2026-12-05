@@ -2,8 +2,13 @@
 import unittest
 
 from app.ranking import rank_jobs
+from app.candidate import CandidateProfile
 
+class MockEmbeddingModel:
 
+    def similarity(self, text1, text2):
+        return 0.9
+    
 class TestJobRanking(unittest.TestCase):
 
     def setUp(self):
@@ -175,6 +180,79 @@ class TestJobRanking(unittest.TestCase):
                 job["score_breakdown"]["final_score"]
             )
 
+    def test_semantic_score_is_included(self):
+
+        candidate = CandidateProfile(
+            skills=["Python", "SQL"],
+            experience_level="intern",
+            preferred_roles=["Backend Development"]
+        )
+
+        results = rank_jobs(
+            candidate_skills=None,
+            jobs=self.jobs,
+            candidate_profile=candidate,
+            skill_weight=0.6,
+            preference_weight=0.2,
+            semantic_weight=0.2,
+            embedding_model=MockEmbeddingModel()
+        )
+
+        for job in results:
+            self.assertEqual(job["semantic_score"], 0.9)
+            self.assertIn(
+                "semantic_contribution",
+                job["score_breakdown"]
+            )
+
+    def test_semantic_contribution_is_correct(self):
+
+        candidate = CandidateProfile(
+            skills=["Python"],
+            experience_level="intern"
+        )
+
+        results = rank_jobs(
+            candidate_skills=None,
+            jobs=self.jobs,
+            candidate_profile=candidate,
+            skill_weight=0.6,
+            preference_weight=0.2,
+            semantic_weight=0.2,
+            embedding_model=MockEmbeddingModel()
+        )
+
+        breakdown = results[0]["score_breakdown"]
+
+        self.assertAlmostEqual(
+            breakdown["semantic_contribution"],
+            0.18,
+            places=4
+        )
+
+    def test_semantic_score_requires_candidate_profile(self):
+
+        with self.assertRaises(ValueError):
+
+            rank_jobs(
+                candidate_skills=["Python"],
+                jobs=self.jobs,
+                semantic_weight=0.2
+            )
+
+    def test_semantic_score_is_zero_when_disabled(self):
+
+        results = rank_jobs(
+            candidate_skills=["Python", "SQL"],
+            jobs=self.jobs
+        )
+
+        for job in results:
+            self.assertEqual(job["semantic_score"], 0.0)
+            self.assertEqual(
+                job["score_breakdown"]["semantic_contribution"],
+                0.0
+            )
 
 if __name__ == "__main__":
     unittest.main()

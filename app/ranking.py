@@ -10,20 +10,43 @@ def rank_jobs(
     top_k: int | None = None,
     candidate_profile: CandidateProfile | None = None,
     skill_weight: float = 0.8,
-    preference_weight: float = 0.2
+    preference_weight: float = 0.2,
+    semantic_weight: float = 0.0,
+    embedding_model=None
 ) -> list[dict]:
 
-    if skill_weight < 0 or preference_weight < 0:
+    weights = [
+        skill_weight,
+        preference_weight,
+        semantic_weight
+    ]
+
+    if any(weight < 0 for weight in weights):
         raise ValueError("Weights cannot be negative")
 
-    if skill_weight + preference_weight == 0:
+    total_weight = sum(weights)
+
+    if total_weight == 0:
         raise ValueError("At least one weight must be positive")
+
+    if semantic_weight > 0 and candidate_profile is None:
+        raise ValueError(
+            "Semantic scoring requires a candidate profile"
+        )
 
     if candidate_profile is not None:
         candidate_skills = candidate_profile.skills
 
     if candidate_skills is None:
         candidate_skills = []
+
+    if semantic_weight > 0 and embedding_model is None:
+        from app.embeddings import SemanticEmbeddingModel
+
+        embedding_model = SemanticEmbeddingModel()
+
+    if top_k is not None and top_k < 0:
+        raise ValueError("top_k cannot be negative")
 
     ranked_jobs = []
 
@@ -48,7 +71,7 @@ def rank_jobs(
                 job
             )
 
-        # Apply hard constraints
+        # Hard constraints must be satisfied first.
         if not preference_result["eligible"]:
             continue
 
@@ -56,7 +79,16 @@ def rank_jobs(
 
         preference_score = preference_result["preference_score"]
 
-        total_weight = skill_weight + preference_weight
+        semantic_score = 0.0
+
+        if semantic_weight > 0:
+            from app.semantic_matching import calculate_semantic_score
+
+            semantic_score = calculate_semantic_score(
+                candidate_profile,
+                job,
+                embedding_model
+            )
 
         skill_contribution = (
             skill_weight * skill_score
@@ -66,9 +98,14 @@ def rank_jobs(
             preference_weight * preference_score
         ) / total_weight
 
+        semantic_contribution = (
+            semantic_weight * semantic_score
+        ) / total_weight
+
         final_score = (
             skill_contribution
             + preference_contribution
+            + semantic_contribution
         )
 
         matched_required = len(
@@ -99,15 +136,19 @@ def rank_jobs(
             **skill_result,
             "skill_score": skill_score,
             "preference_score": preference_score,
+            "semantic_score": round(semantic_score, 4),
             "score": round(final_score, 4),
             "score_breakdown": {
-            "skill_score": round(skill_score, 4),
-            "preference_score": round(preference_score, 4),
-            "skill_weight": skill_weight,
-            "preference_weight": preference_weight,
-            "skill_contribution": round(skill_contribution, 4),
-            "preference_contribution": round(preference_contribution, 4),
-            "final_score": round(final_score, 4)
+                "skill_score": round(skill_score, 4),
+                "preference_score": round(preference_score, 4),
+                "semantic_score": round(semantic_score, 4),
+                "skill_weight": skill_weight,
+                "preference_weight": preference_weight,
+                "semantic_weight": semantic_weight,
+                "skill_contribution": round(skill_contribution, 4),
+                "preference_contribution": round(preference_contribution, 4),
+                "semantic_contribution": round(semantic_contribution, 4),
+                "final_score": round(final_score, 4)
             },
             "matched_preferences": preference_result[
                 "matched_preferences"
