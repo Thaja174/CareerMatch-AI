@@ -56,10 +56,20 @@ def rank_jobs(
 
         preference_score = preference_result["preference_score"]
 
-        final_score = (
+        total_weight = skill_weight + preference_weight
+
+        skill_contribution = (
             skill_weight * skill_score
-            + preference_weight * preference_score
-        ) / (skill_weight + preference_weight)
+        ) / total_weight
+
+        preference_contribution = (
+            preference_weight * preference_score
+        ) / total_weight
+
+        final_score = (
+            skill_contribution
+            + preference_contribution
+        )
 
         matched_required = len(
             skill_result["matched_required_skills"]
@@ -90,6 +100,15 @@ def rank_jobs(
             "skill_score": skill_score,
             "preference_score": preference_score,
             "score": round(final_score, 4),
+            "score_breakdown": {
+            "skill_score": round(skill_score, 4),
+            "preference_score": round(preference_score, 4),
+            "skill_weight": skill_weight,
+            "preference_weight": preference_weight,
+            "skill_contribution": round(skill_contribution, 4),
+            "preference_contribution": round(preference_contribution, 4),
+            "final_score": round(final_score, 4)
+            },
             "matched_preferences": preference_result[
                 "matched_preferences"
             ],

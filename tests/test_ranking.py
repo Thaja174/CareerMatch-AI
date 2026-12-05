@@ -126,5 +126,55 @@ class TestJobRanking(unittest.TestCase):
         )
 
 
+    def test_includes_score_breakdown(self):
+
+        results = rank_jobs(
+            ["Python", "ML", "FastAPI", "SQL"],
+            self.jobs
+        )
+
+        breakdown = results[0]["score_breakdown"]
+
+        self.assertIn("skill_score", breakdown)
+        self.assertIn("preference_score", breakdown)
+        self.assertIn("skill_contribution", breakdown)
+        self.assertIn("preference_contribution", breakdown)
+        self.assertIn("final_score", breakdown)
+
+    def test_score_contributions_sum_to_final_score(self):
+
+        results = rank_jobs(
+            ["Python", "ML", "FastAPI", "SQL"],
+            self.jobs
+        )
+
+        breakdown = results[0]["score_breakdown"]
+
+        expected_score = (
+            breakdown["skill_contribution"]
+            + breakdown["preference_contribution"]
+        )
+
+        self.assertAlmostEqual(
+            breakdown["final_score"],
+            expected_score,
+            places=4
+        )
+
+    def test_score_breakdown_matches_final_score(self):
+
+        results = rank_jobs(
+            ["Python", "ML", "FastAPI", "SQL"],
+            self.jobs
+        )
+
+        for job in results:
+
+            self.assertEqual(
+                job["score"],
+                job["score_breakdown"]["final_score"]
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
