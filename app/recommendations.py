@@ -8,7 +8,9 @@ def recommend_jobs(
     candidate_skills: list[str] | None = None,
     top_k: int | None = None,
     dataset_path=None,
-    candidate_profile: CandidateProfile | None = None
+    candidate_profile: CandidateProfile | None = None,
+    semantic_weight: float = 0.0,
+    embedding_model=None
 ) -> list[dict]:
 
     if candidate_skills is not None and candidate_profile is not None:
@@ -26,7 +28,9 @@ def recommend_jobs(
         candidate_skills=candidate_skills,
         jobs=jobs,
         top_k=top_k,
-        candidate_profile=candidate_profile
+        candidate_profile=candidate_profile,
+        semantic_weight=semantic_weight,
+        embedding_model=embedding_model
     )
 
     return recommendations
