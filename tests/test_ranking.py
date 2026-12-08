@@ -254,5 +254,108 @@ class TestJobRanking(unittest.TestCase):
                 0.0
             )
 
+    def test_rejects_negative_weight(self):
+        with self.assertRaisesRegex(ValueError, "Weights cannot be negative"):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                skill_weight=-0.1
+            )
+
+    def test_rejects_nan_weight(self):
+        with self.assertRaisesRegex(ValueError, "Weights must be finite"):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                skill_weight=float("nan")
+            )
+
+    def test_rejects_infinite_weight(self):
+        with self.assertRaisesRegex(ValueError, "Weights must be finite"):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                skill_weight=float("inf")
+            )
+
+    def test_rejects_string_weight(self):
+        with self.assertRaisesRegex(ValueError, "Weights must be numeric"):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                skill_weight="0.8"
+            )
+
+    def test_rejects_boolean_weight(self):
+        with self.assertRaisesRegex(ValueError, "Weights must be numeric"):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                skill_weight=True
+            )
+
+    def test_rejects_all_zero_weights(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "At least one weight must be positive"
+        ):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                skill_weight=0,
+                preference_weight=0,
+                semantic_weight=0
+            )
+
+    def test_rejects_negative_top_k(self):
+        with self.assertRaisesRegex(ValueError, "top_k cannot be negative"):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                top_k=-1
+            )
+
+    def test_rejects_float_top_k(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "top_k must be a non-negative integer"
+        ):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                top_k=2.5
+            )
+
+    def test_rejects_boolean_top_k(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "top_k must be a non-negative integer"
+        ):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                top_k=True
+            )
+
+    def test_rejects_string_top_k(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "top_k must be a non-negative integer"
+        ):
+            rank_jobs(
+                ["Python"],
+                self.jobs,
+                top_k="2"
+            )
+
+    def test_top_k_zero_returns_empty_list(self):
+        results = rank_jobs(
+            ["Python"],
+            self.jobs,
+            top_k=0
+        )
+
+        self.assertEqual(results, [])
+
 if __name__ == "__main__":
     unittest.main()

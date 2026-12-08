@@ -1,3 +1,4 @@
+import math
 
 from app.scoring import score_job
 from app.candidate import CandidateProfile
@@ -20,7 +21,29 @@ def rank_jobs(
         preference_weight,
         semantic_weight
     ]
+    
+    for weight in weights:
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)):
+            raise ValueError("Weights must be numeric")
 
+        if not math.isfinite(weight):
+            raise ValueError("Weights must be finite")
+
+        if weight < 0:
+            raise ValueError("Weights cannot be negative")
+
+    total_weight = sum(weights)
+
+    if total_weight == 0:
+        raise ValueError("At least one weight must be positive")
+
+    if top_k is not None:
+        if isinstance(top_k, bool) or not isinstance(top_k, int):
+            raise ValueError("top_k must be a non-negative integer")
+
+        if top_k < 0:
+            raise ValueError("top_k cannot be negative")
+        
     if any(weight < 0 for weight in weights):
         raise ValueError("Weights cannot be negative")
 

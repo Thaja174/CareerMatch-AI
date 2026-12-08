@@ -8,6 +8,12 @@ VALID_WORK_MODES = {"remote", "hybrid", "onsite"}
 
 
 def normalize_preferences(values: list[str]) -> list[str]:
+    if not isinstance(values, list):
+        raise ValueError("Preferences must be a list")
+
+    if not all(isinstance(value, str) for value in values):
+        raise ValueError("Preferences must contain strings")
+
     normalized = []
 
     for value in values:
@@ -58,7 +64,21 @@ class CandidateProfile:
             self.preferred_locations
         )
 
+        if self.experience_level is not None:
+            if not isinstance(self.experience_level, str):
+                raise ValueError("Experience level must be a string")
+
+            self.experience_level = (
+                self.experience_level.strip().lower()
+            )
+
+            if not self.experience_level:
+                self.experience_level = None
+
         if self.required_work_mode is not None:
+            if not isinstance(self.required_work_mode, str):
+                raise ValueError("Required work mode must be a string")
+
             self.required_work_mode = (
                 self.required_work_mode.strip().lower()
             )
@@ -67,6 +87,12 @@ class CandidateProfile:
                 raise ValueError("Invalid required work mode")
 
         if self.required_location is not None:
+            if not isinstance(self.required_location, str):
+                raise ValueError("Required location must be a string")
+
             self.required_location = (
                 self.required_location.strip().lower()
             )
+
+            if not self.required_location:
+                raise ValueError("Required location cannot be empty")

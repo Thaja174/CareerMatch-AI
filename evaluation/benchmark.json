@@ -1,0 +1,56 @@
+
+{
+  "candidates": [
+    {
+      "candidate_id": "C001",
+      "profile": {
+        "skills": ["Python", "Machine Learning", "FastAPI", "SQL"],
+        "experience_level": "intern",
+        "preferred_roles": ["AI Engineering"],
+        "preferred_work_modes": ["remote"]
+      },
+      "relevance": {
+        "J001": 3,
+        "J002": 2,
+        "J003": 1,
+        "J004": 2,
+        "J005": 0,
+        "J006": 2
+      }
+    },
+    {
+      "candidate_id": "C002",
+      "profile": {
+        "skills": ["Python", "SQL", "FastAPI", "Git", "Data Structures"],
+        "experience_level": "intern",
+        "preferred_roles": ["Backend Development", "Software Engineering"],
+        "preferred_work_modes": ["remote"]
+      },
+      "relevance": {
+        "J001": 1,
+        "J002": 3,
+        "J003": 1,
+        "J004": 1,
+        "J005": 1,
+        "J006": 3
+      }
+    },
+    {
+      "candidate_id": "C003",
+      "profile": {
+        "skills": ["Python", "SQL", "Statistics", "Pandas", "Power BI"],
+        "experience_level": "intern",
+        "preferred_roles": ["Data Analytics"],
+        "preferred_work_modes": ["onsite"]
+      },
+      "relevance": {
+        "J001": 1,
+        "J002": 1,
+        "J003": 3,
+        "J004": 2,
+        "J005": 0,
+        "J006": 1
+      }
+    }
+  ]
+}

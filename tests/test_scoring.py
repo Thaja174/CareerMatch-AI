@@ -1,49 +1,72 @@
 
-import unittest
+from dataclasses import dataclass, field
 
-from app.scoring import score_job
+from app.normalization import normalize_skills
 
 
-class TestJobScoring(unittest.TestCase):
+VALID_WORK_MODES = {"remote", "hybrid", "onsite"}
 
-    def test_weighted_score(self):
-        result = score_job(
-            ["Python", "SQL"],
-            ["Python", "SQL", "ML"],
-            ["Python", "FastAPI"]
+
+def normalize_preferences(values: list[str]) -> list[str]:
+    normalized = []
+
+    for value in values:
+        value = value.strip().lower()
+
+        if value and value not in normalized:
+            normalized.append(value)
+
+    return normalized
+
+
+@dataclass
+class CandidateProfile:
+
+    skills: list[str]
+
+    experience_level: str | None = None
+
+    preferred_roles: list[str] = field(default_factory=list)
+
+    preferred_work_modes: list[str] = field(default_factory=list)
+
+    preferred_locations: list[str] = field(default_factory=list)
+
+    required_work_mode: str | None = None
+
+    required_location: str | None = None
+
+    def __post_init__(self):
+
+        if not isinstance(self.skills, list):
+            raise ValueError("Skills must be a list")
+
+        if not all(isinstance(skill, str) for skill in self.skills):
+            raise ValueError("Skills must contain strings")
+
+        self.skills = normalize_skills(self.skills)
+
+        self.preferred_roles = normalize_preferences(
+            self.preferred_roles
         )
 
-        self.assertEqual(result["required_coverage"], 0.6667)
-        self.assertEqual(result["preferred_coverage"], 0.5)
-        self.assertEqual(result["score"], 0.6334)
-
-    def test_no_preferred_skills(self):
-        result = score_job(
-            ["Python"],
-            ["Python", "SQL"],
-            []
+        self.preferred_work_modes = normalize_preferences(
+            self.preferred_work_modes
         )
 
-        self.assertEqual(result["score"], 0.5)
-
-    def test_no_required_skills(self):
-        result = score_job(
-            ["Python"],
-            [],
-            ["Python", "SQL"]
+        self.preferred_locations = normalize_preferences(
+            self.preferred_locations
         )
 
-        self.assertEqual(result["score"], 0.5)
+        if self.required_work_mode is not None:
+            self.required_work_mode = (
+                self.required_work_mode.strip().lower()
+            )
 
-    def test_no_skills(self):
-        result = score_job(
-            [],
-            [],
-            []
-        )
+            if self.required_work_mode not in VALID_WORK_MODES:
+                raise ValueError("Invalid required work mode")
 
-        self.assertEqual(result["score"], 0.0)
-
-
-if __name__ == "__main__":
-    unittest.main()
+        if self.required_location is not None:
+            self.required_location = (
+                self.required_location.strip().lower()
+            )

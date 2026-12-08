@@ -1,0 +1,364 @@
+{
+  "benchmark_name": "CareerMatch AI Candidate Holdout V1",
+  "description": "New candidate profiles evaluated against the V3 job catalog. Candidate holdout, not an independent job-posting test set.",
+  "candidates": [
+    {
+      "candidate_id": "H-C401",
+      "profile": {
+        "skills": [
+          "Python",
+          "Machine Learning",
+          "FastAPI",
+          "NLP",
+          "SQL"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "AI Engineering",
+          "NLP Engineering",
+          "Machine Learning"
+        ],
+        "preferred_work_modes": [
+          "remote",
+          "hybrid"
+        ]
+      },
+      "relevance": {
+        "V301": 3,
+        "V302": 2,
+        "V303": 0,
+        "V304": 1,
+        "V305": 2,
+        "V306": 0,
+        "V307": 1,
+        "V308": 0,
+        "V309": 3,
+        "V310": 2,
+        "V311": 0,
+        "V312": 2,
+        "V313": 1,
+        "V314": 1,
+        "V315": 2,
+        "V316": 0,
+        "V317": 2,
+        "V318": 0,
+        "V319": 1,
+        "V320": 2
+      }
+    },
+    {
+      "candidate_id": "H-C402",
+      "profile": {
+        "skills": [
+          "Python",
+          "SQL",
+          "FastAPI",
+          "Git",
+          "Docker",
+          "REST APIs"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Backend Development",
+          "Software Engineering"
+        ],
+        "preferred_work_modes": [
+          "remote",
+          "hybrid"
+        ]
+      },
+      "relevance": {
+        "V301": 1,
+        "V302": 3,
+        "V303": 0,
+        "V304": 1,
+        "V305": 1,
+        "V306": 1,
+        "V307": 1,
+        "V308": 2,
+        "V309": 1,
+        "V310": 2,
+        "V311": 1,
+        "V312": 3,
+        "V313": 2,
+        "V314": 1,
+        "V315": 0,
+        "V316": 0,
+        "V317": 1,
+        "V318": 0,
+        "V319": 1,
+        "V320": 2
+      }
+    },
+    {
+      "candidate_id": "H-C403",
+      "profile": {
+        "skills": [
+          "JavaScript",
+          "React",
+          "HTML",
+          "CSS",
+          "Node.js",
+          "MongoDB"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Frontend Development",
+          "Full Stack Development"
+        ],
+        "preferred_work_modes": [
+          "remote"
+        ]
+      },
+      "relevance": {
+        "V301": 0,
+        "V302": 0,
+        "V303": 3,
+        "V304": 0,
+        "V305": 0,
+        "V306": 0,
+        "V307": 1,
+        "V308": 3,
+        "V309": 0,
+        "V310": 0,
+        "V311": 0,
+        "V312": 1,
+        "V313": 1,
+        "V314": 0,
+        "V315": 0,
+        "V316": 0,
+        "V317": 0,
+        "V318": 3,
+        "V319": 2,
+        "V320": 0
+      }
+    },
+    {
+      "candidate_id": "H-C404",
+      "profile": {
+        "skills": [
+          "Python",
+          "SQL",
+          "Statistics",
+          "Pandas",
+          "Power BI",
+          "Excel"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Data Analytics",
+          "Business Intelligence"
+        ],
+        "preferred_work_modes": [
+          "onsite"
+        ],
+        "preferred_locations": [
+          "coimbatore"
+        ]
+      },
+      "relevance": {
+        "V301": 1,
+        "V302": 1,
+        "V303": 0,
+        "V304": 3,
+        "V305": 2,
+        "V306": 0,
+        "V307": 1,
+        "V308": 0,
+        "V309": 0,
+        "V310": 2,
+        "V311": 0,
+        "V312": 1,
+        "V313": 0,
+        "V314": 3,
+        "V315": 1,
+        "V316": 0,
+        "V317": 2,
+        "V318": 0,
+        "V319": 1,
+        "V320": 1
+      }
+    },
+    {
+      "candidate_id": "H-C405",
+      "profile": {
+        "skills": [
+          "Linux",
+          "Git",
+          "Docker",
+          "AWS",
+          "CI/CD",
+          "Python",
+          "Networking"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "DevOps Engineering",
+          "Cloud Engineering"
+        ],
+        "preferred_work_modes": [
+          "onsite",
+          "hybrid"
+        ],
+        "required_work_mode": "onsite"
+      },
+      "relevance": {
+        "V301": 0,
+        "V302": 0,
+        "V303": 0,
+        "V304": 0,
+        "V305": 0,
+        "V306": 3,
+        "V307": 0,
+        "V308": 0,
+        "V309": 0,
+        "V310": 0,
+        "V311": 2,
+        "V312": 0,
+        "V313": 0,
+        "V314": 0,
+        "V315": 0,
+        "V316": 2,
+        "V317": 0,
+        "V318": 0,
+        "V319": 0,
+        "V320": 0
+      }
+    },
+    {
+      "candidate_id": "H-C406",
+      "profile": {
+        "skills": [
+          "Python",
+          "Software Testing",
+          "Selenium",
+          "Pytest",
+          "SQL",
+          "REST APIs"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Quality Assurance"
+        ],
+        "preferred_work_modes": [
+          "remote"
+        ],
+        "required_work_mode": "remote"
+      },
+      "relevance": {
+        "V301": 1,
+        "V302": 1,
+        "V303": 1,
+        "V304": 1,
+        "V305": 1,
+        "V306": 0,
+        "V307": 3,
+        "V308": 2,
+        "V309": 1,
+        "V310": 1,
+        "V311": 0,
+        "V312": 2,
+        "V313": 1,
+        "V314": 1,
+        "V315": 0,
+        "V316": 0,
+        "V317": 1,
+        "V318": 1,
+        "V319": 3,
+        "V320": 1
+      }
+    },
+    {
+      "candidate_id": "H-C407",
+      "profile": {
+        "skills": [
+          "Python",
+          "SQL",
+          "ETL",
+          "Pandas",
+          "Data Warehousing",
+          "Linux",
+          "Git"
+        ],
+        "experience_level": "junior",
+        "preferred_roles": [
+          "Data Engineering"
+        ],
+        "preferred_work_modes": [
+          "hybrid"
+        ],
+        "preferred_locations": [
+          "chennai"
+        ]
+      },
+      "relevance": {
+        "V301": 1,
+        "V302": 2,
+        "V303": 0,
+        "V304": 1,
+        "V305": 1,
+        "V306": 1,
+        "V307": 0,
+        "V308": 0,
+        "V309": 1,
+        "V310": 3,
+        "V311": 1,
+        "V312": 2,
+        "V313": 1,
+        "V314": 1,
+        "V315": 0,
+        "V316": 0,
+        "V317": 1,
+        "V318": 0,
+        "V319": 0,
+        "V320": 3
+      }
+    },
+    {
+      "candidate_id": "H-C408",
+      "profile": {
+        "skills": [
+          "Python",
+          "Computer Vision",
+          "Machine Learning",
+          "OpenCV",
+          "Deep Learning",
+          "NumPy"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "AI Engineering",
+          "Machine Learning"
+        ],
+        "preferred_work_modes": [
+          "hybrid"
+        ],
+        "preferred_locations": [
+          "chennai"
+        ]
+      },
+      "relevance": {
+        "V301": 2,
+        "V302": 0,
+        "V303": 0,
+        "V304": 0,
+        "V305": 2,
+        "V306": 0,
+        "V307": 0,
+        "V308": 0,
+        "V309": 1,
+        "V310": 0,
+        "V311": 0,
+        "V312": 1,
+        "V313": 0,
+        "V314": 0,
+        "V315": 3,
+        "V316": 0,
+        "V317": 2,
+        "V318": 0,
+        "V319": 0,
+        "V320": 0
+      }
+    }
+  ]
+}

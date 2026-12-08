@@ -1,0 +1,81 @@
+
+{
+  "candidates": [
+    {
+      "candidate_id": "V-C001",
+      "profile": {
+        "skills": ["Python", "Machine Learning", "FastAPI", "NLP", "SQL"],
+        "experience_level": "intern",
+        "preferred_roles": ["AI Engineering", "Machine Learning"],
+        "preferred_work_modes": ["remote", "hybrid"]
+      },
+      "relevance": {
+        "V201": 3,
+        "V202": 2,
+        "V203": 0,
+        "V204": 1,
+        "V205": 3,
+        "V206": 1,
+        "V207": 1,
+        "V208": 1
+      }
+    },
+    {
+      "candidate_id": "V-C002",
+      "profile": {
+        "skills": ["Python", "SQL", "FastAPI", "Git", "Docker"],
+        "experience_level": "intern",
+        "preferred_roles": ["Backend Development", "Software Engineering"],
+        "preferred_work_modes": ["remote", "hybrid"]
+      },
+      "relevance": {
+        "V201": 2,
+        "V202": 3,
+        "V203": 1,
+        "V204": 2,
+        "V205": 1,
+        "V206": 2,
+        "V207": 2,
+        "V208": 1
+      }
+    },
+    {
+      "candidate_id": "V-C003",
+      "profile": {
+        "skills": ["JavaScript", "React", "HTML", "CSS", "Node.js", "MongoDB"],
+        "experience_level": "intern",
+        "preferred_roles": ["Frontend Development", "Full Stack Development"],
+        "preferred_work_modes": ["remote"]
+      },
+      "relevance": {
+        "V201": 0,
+        "V202": 1,
+        "V203": 3,
+        "V204": 0,
+        "V205": 0,
+        "V206": 1,
+        "V207": 1,
+        "V208": 3
+      }
+    },
+    {
+      "candidate_id": "V-C004",
+      "profile": {
+        "skills": ["Python", "SQL", "Statistics", "Pandas", "Power BI", "Excel"],
+        "experience_level": "intern",
+        "preferred_roles": ["Data Analytics"],
+        "preferred_work_modes": ["onsite", "hybrid"]
+      },
+      "relevance": {
+        "V201": 1,
+        "V202": 2,
+        "V203": 0,
+        "V204": 3,
+        "V205": 2,
+        "V206": 0,
+        "V207": 1,
+        "V208": 0
+      }
+    }
+  ]
+}

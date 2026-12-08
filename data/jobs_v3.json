@@ -1,0 +1,396 @@
+[
+  {
+    "job_id": "V301",
+    "title": "AI Applications Intern",
+    "description": "Develop Python services that integrate language models, retrieval pipelines, and REST endpoints to deliver user-facing AI features.",
+    "required_skills": [
+      "Python",
+      "Machine Learning"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "NLP",
+      "SQL"
+    ],
+    "experience_level": "intern",
+    "role_category": "AI Engineering",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic AI A"
+  },
+  {
+    "job_id": "V302",
+    "title": "Backend API Intern",
+    "description": "Build reliable server-side services, design HTTP APIs, implement business logic, and persist application data in relational databases.",
+    "required_skills": [
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "Git",
+      "Docker"
+    ],
+    "experience_level": "intern",
+    "role_category": "Backend Development",
+    "location": "Bengaluru",
+    "work_mode": "hybrid",
+    "company": "Synthetic Backend B"
+  },
+  {
+    "job_id": "V303",
+    "title": "Frontend Developer Intern",
+    "description": "Create accessible interactive browser interfaces with component-based UI development and responsive styling, then connect them to backend APIs.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS"
+    ],
+    "preferred_skills": [
+      "Git",
+      "REST APIs"
+    ],
+    "experience_level": "intern",
+    "role_category": "Frontend Development",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Web C"
+  },
+  {
+    "job_id": "V304",
+    "title": "Data Analytics Intern",
+    "description": "Prepare messy business datasets, perform exploratory analysis, identify trends, and communicate findings through reports and dashboards.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Statistics"
+    ],
+    "preferred_skills": [
+      "Pandas",
+      "Power BI",
+      "Excel"
+    ],
+    "experience_level": "intern",
+    "role_category": "Data Analytics",
+    "location": "Coimbatore",
+    "work_mode": "onsite",
+    "company": "Synthetic Analytics D"
+  },
+  {
+    "job_id": "V305",
+    "title": "Machine Learning Research Intern",
+    "description": "Run controlled experiments on predictive algorithms, prepare training data, compare model performance, and document reproducible findings.",
+    "required_skills": [
+      "Python",
+      "Machine Learning",
+      "Statistics"
+    ],
+    "preferred_skills": [
+      "NumPy",
+      "Pandas",
+      "Deep Learning"
+    ],
+    "experience_level": "intern",
+    "role_category": "Machine Learning",
+    "location": "Chennai",
+    "work_mode": "hybrid",
+    "company": "Synthetic Research E"
+  },
+  {
+    "job_id": "V306",
+    "title": "DevOps Engineering Intern",
+    "description": "Improve delivery automation, containerize services, maintain build pipelines, and monitor deployments across development environments.",
+    "required_skills": [
+      "Linux",
+      "Git",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "CI/CD",
+      "Python"
+    ],
+    "experience_level": "intern",
+    "role_category": "DevOps Engineering",
+    "location": "Bengaluru",
+    "work_mode": "onsite",
+    "company": "Synthetic Cloud F"
+  },
+  {
+    "job_id": "V307",
+    "title": "Software QA Intern",
+    "description": "Create test plans, automate regression checks, reproduce defects, and help teams improve release reliability for web applications.",
+    "required_skills": [
+      "Python",
+      "Software Testing"
+    ],
+    "preferred_skills": [
+      "Selenium",
+      "Pytest",
+      "SQL"
+    ],
+    "experience_level": "intern",
+    "role_category": "Quality Assurance",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Testing G"
+  },
+  {
+    "job_id": "V308",
+    "title": "Full Stack Developer Intern",
+    "description": "Deliver web product features across React-based client screens, Node services, data persistence, and integration testing.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "Node.js"
+    ],
+    "preferred_skills": [
+      "MongoDB",
+      "REST APIs",
+      "Git"
+    ],
+    "experience_level": "intern",
+    "role_category": "Full Stack Development",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Fullstack H"
+  },
+  {
+    "job_id": "V309",
+    "title": "NLP Engineering Intern",
+    "description": "Process text and speech data, build language-processing workflows, evaluate text classification and summarization, and expose models through APIs.",
+    "required_skills": [
+      "Python",
+      "NLP"
+    ],
+    "preferred_skills": [
+      "Machine Learning",
+      "Transformers",
+      "FastAPI"
+    ],
+    "experience_level": "intern",
+    "role_category": "NLP Engineering",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Language I"
+  },
+  {
+    "job_id": "V310",
+    "title": "Data Engineering Intern",
+    "description": "Create data ingestion and transformation workflows, validate structured records, and maintain datasets used by analytics and product teams.",
+    "required_skills": [
+      "Python",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "ETL",
+      "Pandas",
+      "Data Warehousing"
+    ],
+    "experience_level": "intern",
+    "role_category": "Data Engineering",
+    "location": "Chennai",
+    "work_mode": "hybrid",
+    "company": "Synthetic Pipeline J"
+  },
+  {
+    "job_id": "V311",
+    "title": "Cloud Support Intern",
+    "description": "Troubleshoot cloud-hosted applications, configure basic infrastructure, investigate service logs, and support deployment and access issues.",
+    "required_skills": [
+      "Linux",
+      "Networking",
+      "Cloud Computing"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Python",
+      "Git"
+    ],
+    "experience_level": "intern",
+    "role_category": "Cloud Engineering",
+    "location": "Bengaluru",
+    "work_mode": "hybrid",
+    "company": "Synthetic Cloud K"
+  },
+  {
+    "job_id": "V312",
+    "title": "Junior Python Software Engineer",
+    "description": "Maintain Python application modules, write clean reusable code, review pull requests, and contribute unit and integration tests to an established codebase.",
+    "required_skills": [
+      "Python",
+      "Software Engineering",
+      "Git"
+    ],
+    "preferred_skills": [
+      "SQL",
+      "Pytest",
+      "REST APIs"
+    ],
+    "experience_level": "junior",
+    "role_category": "Software Engineering",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Software L"
+  },
+  {
+    "job_id": "V313",
+    "title": "Junior Java Backend Engineer",
+    "description": "Implement service-layer features in Java, develop RESTful endpoints, and work with relational storage, logging, and automated tests.",
+    "required_skills": [
+      "Java",
+      "REST APIs",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Spring Boot",
+      "Git",
+      "Docker"
+    ],
+    "experience_level": "junior",
+    "role_category": "Backend Development",
+    "location": "Bengaluru",
+    "work_mode": "hybrid",
+    "company": "Synthetic Java M"
+  },
+  {
+    "job_id": "V314",
+    "title": "Business Intelligence Intern",
+    "description": "Translate business questions into metrics, query data sources, build interactive dashboards, and explain trends to nontechnical stakeholders.",
+    "required_skills": [
+      "SQL",
+      "Data Visualization",
+      "Statistics"
+    ],
+    "preferred_skills": [
+      "Power BI",
+      "Excel",
+      "Python"
+    ],
+    "experience_level": "intern",
+    "role_category": "Business Intelligence",
+    "location": "Coimbatore",
+    "work_mode": "onsite",
+    "company": "Synthetic BI N"
+  },
+  {
+    "job_id": "V315",
+    "title": "Computer Vision Intern",
+    "description": "Develop image-processing prototypes, prepare visual datasets, evaluate detection or classification models, and integrate inference into Python applications.",
+    "required_skills": [
+      "Python",
+      "Computer Vision",
+      "Machine Learning"
+    ],
+    "preferred_skills": [
+      "OpenCV",
+      "Deep Learning",
+      "NumPy"
+    ],
+    "experience_level": "intern",
+    "role_category": "AI Engineering",
+    "location": "Chennai",
+    "work_mode": "hybrid",
+    "company": "Synthetic Vision O"
+  },
+  {
+    "job_id": "V316",
+    "title": "Cybersecurity Operations Intern",
+    "description": "Review security alerts, inspect system and network logs, document incidents, and assist with basic vulnerability and access-control checks.",
+    "required_skills": [
+      "Networking",
+      "Linux",
+      "Cybersecurity"
+    ],
+    "preferred_skills": [
+      "Python",
+      "SIEM",
+      "Cloud Security"
+    ],
+    "experience_level": "intern",
+    "role_category": "Cybersecurity",
+    "location": "Bengaluru",
+    "work_mode": "onsite",
+    "company": "Synthetic Security P"
+  },
+  {
+    "job_id": "V317",
+    "title": "Entry-Level Data Scientist",
+    "description": "Use statistical reasoning and machine learning to answer product questions, build predictive analyses, and communicate model limitations to stakeholders.",
+    "required_skills": [
+      "Python",
+      "Statistics",
+      "Machine Learning"
+    ],
+    "preferred_skills": [
+      "Pandas",
+      "SQL",
+      "Data Visualization"
+    ],
+    "experience_level": "entry-level",
+    "role_category": "Data Science",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Science Q"
+  },
+  {
+    "job_id": "V318",
+    "title": "Junior React Developer",
+    "description": "Build production-ready user interfaces with reusable components, manage client-side state, and integrate frontend features with REST services.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "CSS"
+    ],
+    "preferred_skills": [
+      "TypeScript",
+      "HTML",
+      "REST APIs"
+    ],
+    "experience_level": "junior",
+    "role_category": "Frontend Development",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Interface R"
+  },
+  {
+    "job_id": "V319",
+    "title": "Automation Test Engineer Intern",
+    "description": "Write browser-based automated checks, maintain test scripts, verify API behavior, and report reproducible failures during continuous testing.",
+    "required_skills": [
+      "Software Testing",
+      "JavaScript"
+    ],
+    "preferred_skills": [
+      "Selenium",
+      "Pytest",
+      "REST APIs"
+    ],
+    "experience_level": "intern",
+    "role_category": "Quality Assurance",
+    "location": "Remote",
+    "work_mode": "remote",
+    "company": "Synthetic Automation S"
+  },
+  {
+    "job_id": "V320",
+    "title": "Junior Data Platform Engineer",
+    "description": "Support batch data workflows, write SQL transformations, monitor pipeline quality, and help maintain dependable data delivery for analytics systems.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Data Engineering"
+    ],
+    "preferred_skills": [
+      "ETL",
+      "Linux",
+      "Git"
+    ],
+    "experience_level": "junior",
+    "role_category": "Data Engineering",
+    "location": "Chennai",
+    "work_mode": "hybrid",
+    "company": "Synthetic Platform T"
+  }
+]
