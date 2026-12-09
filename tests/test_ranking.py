@@ -1,6 +1,7 @@
 
 import unittest
 
+from app import candidate
 from app.ranking import rank_jobs
 from app.candidate import CandidateProfile
 
@@ -357,5 +358,38 @@ class TestJobRanking(unittest.TestCase):
 
         self.assertEqual(results, [])
 
+    def test_profile_uses_hybrid_default_weights(self):
+        candidate = CandidateProfile(
+            skills=["Python", "SQL"],
+            experience_level="intern"
+        )
+
+        results = rank_jobs(
+            candidate_skills=None,
+            jobs=self.jobs,
+            candidate_profile=candidate,
+            embedding_model=MockEmbeddingModel()
+        )
+
+        for job in results:
+            breakdown = job["score_breakdown"]
+
+            self.assertEqual(breakdown["skill_weight"], 0.75)
+            self.assertEqual(breakdown["preference_weight"], 0.20)
+            self.assertEqual(breakdown["semantic_weight"], 0.05)
+
+    def test_skill_only_uses_legacy_default_weights(self):
+        results = rank_jobs(
+            candidate_skills=["Python", "SQL"],
+            jobs=self.jobs
+        )
+
+        for job in results:
+            breakdown = job["score_breakdown"]
+
+            self.assertEqual(breakdown["skill_weight"], 0.80)
+            self.assertEqual(breakdown["preference_weight"], 0.20)
+            self.assertEqual(breakdown["semantic_weight"], 0.0)
+            
 if __name__ == "__main__":
     unittest.main()

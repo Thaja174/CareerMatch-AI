@@ -3,25 +3,53 @@ import math
 from app.scoring import score_job
 from app.candidate import CandidateProfile
 from app.preferences import evaluate_preferences
-
+from app.explanations import explain_recommendation
 
 def rank_jobs(
     candidate_skills: list[str] | None,
     jobs: list[dict],
     top_k: int | None = None,
     candidate_profile: CandidateProfile | None = None,
-    skill_weight: float = 0.8,
-    preference_weight: float = 0.2,
-    semantic_weight: float = 0.0,
+    skill_weight: float | None = None,
+    preference_weight: float | None = None,
+    semantic_weight: float | None = None,
     embedding_model=None
 ) -> list[dict]:
+
+    # Resolve default ranking configuration.
+    # Personalized profiles use hybrid ranking by default.
+    # Skill-only callers retain the original behavior.
+
+    if (
+        skill_weight is None
+        and preference_weight is None
+        and semantic_weight is None
+    ):
+        if candidate_profile is not None:
+            skill_weight = 0.75
+            preference_weight = 0.20
+            semantic_weight = 0.05
+        else:
+            skill_weight = 0.80
+            preference_weight = 0.20
+            semantic_weight = 0.0
+
+    else:
+        if skill_weight is None:
+            skill_weight = 0.80
+
+        if preference_weight is None:
+            preference_weight = 0.20
+
+        if semantic_weight is None:
+            semantic_weight = 0.0
 
     weights = [
         skill_weight,
         preference_weight,
         semantic_weight
     ]
-    
+        
     for weight in weights:
         if isinstance(weight, bool) or not isinstance(weight, (int, float)):
             raise ValueError("Weights must be numeric")
@@ -44,13 +72,6 @@ def rank_jobs(
         if top_k < 0:
             raise ValueError("top_k cannot be negative")
         
-    if any(weight < 0 for weight in weights):
-        raise ValueError("Weights cannot be negative")
-
-    total_weight = sum(weights)
-
-    if total_weight == 0:
-        raise ValueError("At least one weight must be positive")
 
     if semantic_weight > 0 and candidate_profile is None:
         raise ValueError(
@@ -67,9 +88,6 @@ def rank_jobs(
         from app.embeddings import SemanticEmbeddingModel
 
         embedding_model = SemanticEmbeddingModel()
-
-    if top_k is not None and top_k < 0:
-        raise ValueError("top_k cannot be negative")
 
     ranked_jobs = []
 
@@ -154,7 +172,7 @@ def rank_jobs(
             f"preferred skills."
         )
 
-        ranked_jobs.append({
+        ranked_job = {
             **job,
             **skill_result,
             "skill_score": skill_score,
@@ -180,7 +198,13 @@ def rank_jobs(
                 "missing_preferences"
             ],
             "match_summary": match_summary
-        })
+        }
+
+        ranked_job["explanation"] = explain_recommendation(
+            ranked_job
+        )
+
+        ranked_jobs.append(ranked_job)
 
     ranked_jobs.sort(
         key=lambda job: job["score"],

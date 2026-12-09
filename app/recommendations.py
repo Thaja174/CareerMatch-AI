@@ -9,7 +9,7 @@ def recommend_jobs(
     top_k: int | None = None,
     dataset_path=None,
     candidate_profile: CandidateProfile | None = None,
-    semantic_weight: float = 0.0,
+    semantic_weight: float | None = None,
     embedding_model=None
 ) -> list[dict]:
 
