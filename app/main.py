@@ -32,6 +32,65 @@ class RecommendationRequest(BaseModel):
 
     top_k: int = Field(default=5, ge=0, le=50)
 
+class CandidateResponse(BaseModel):
+    skills: list[str]
+    experience_level: str | None
+    preferred_roles: list[str]
+    preferred_work_modes: list[str]
+    preferred_locations: list[str]
+    required_work_mode: str | None
+    required_location: str | None
+
+
+class JobExplanationResponse(BaseModel):
+    job_id: str
+    reasons: list[str]
+    matched_required_skills: list[str]
+    missing_required_skills: list[str]
+    matched_preferred_skills: list[str]
+    matched_preferences: list[str]
+    missing_preferences: list[str]
+    match_summary: str
+    score_breakdown: dict[str, float]
+
+
+class JobRecommendationResponse(BaseModel):
+    job_id: str
+    title: str
+    description: str
+    required_skills: list[str]
+    preferred_skills: list[str]
+    experience_level: str
+    role_category: str
+    location: str
+    work_mode: str
+    company: str
+
+    required_coverage: float
+    preferred_coverage: float
+
+    matched_required_skills: list[str]
+    missing_required_skills: list[str]
+    matched_preferred_skills: list[str]
+
+    score: float
+    skill_score: float
+    preference_score: float
+    semantic_score: float
+
+    score_breakdown: dict[str, float]
+
+    matched_preferences: list[str]
+    missing_preferences: list[str]
+
+    match_summary: str
+    explanation: JobExplanationResponse
+
+
+class RecommendationResponse(BaseModel):
+    candidate: CandidateResponse
+    count: int
+    recommendations: list[JobRecommendationResponse]
 
 @app.get("/health")
 def health_check():
@@ -41,7 +100,10 @@ def health_check():
     }
 
 
-@app.post("/recommend")
+@app.post(
+    "/recommend",
+    response_model=RecommendationResponse
+)
 def get_recommendations(request: RecommendationRequest):
 
     try:
