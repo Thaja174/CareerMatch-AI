@@ -434,7 +434,7 @@ class TestBenchmarkEvaluator(unittest.TestCase):
 
     @patch("evaluation.evaluator.load_jobs")
     @patch("evaluation.evaluator.rank_jobs")
-    def test_ndcg_uses_complete_ideal_relevance_set(
+    def test_ndcg_uses_eligible_jobs_for_ideal_relevance_set(
         self,
         mock_rank_jobs,
         mock_load_jobs,
@@ -459,9 +459,9 @@ class TestBenchmarkEvaluator(unittest.TestCase):
 
         candidate_result = result["candidate_results"][0]
 
-        # Actual DCG = 3
-        # Ideal DCG must include the third job's relevance 2,
-        # even though it wasn't returned in the ranking.
+        # Actual DCG = 7 because the returned ranking has
+        # relevance 3 at rank 1 and relevance 0 at rank 2.
+        # Ideal DCG includes the unreturned job with relevance 2.
         expected_ndcg = 7 / (
             7 + 3 / math.log2(3)
         )
@@ -470,6 +470,97 @@ class TestBenchmarkEvaluator(unittest.TestCase):
             candidate_result["ndcg"],
             expected_ndcg,
             places=4,
+        )
+
+    @patch("evaluation.evaluator.load_jobs")
+    @patch("evaluation.evaluator.rank_jobs")
+    def test_ineligible_jobs_are_excluded_from_ideal_ndcg(
+        self,
+        mock_rank_jobs,
+        mock_load_jobs,
+    ):
+        jobs = [
+            {
+                "job_id": "job_1",
+                "title": "Remote Python Developer",
+                "required_skills": ["python"],
+                "preferred_skills": [],
+                "role_category": "backend",
+                "work_mode": "remote",
+                "location": "coimbatore",
+            },
+            {
+                "job_id": "job_2",
+                "title": "Remote Backend Developer",
+                "required_skills": ["python"],
+                "preferred_skills": [],
+                "role_category": "backend",
+                "work_mode": "remote",
+                "location": "coimbatore",
+            },
+            {
+                "job_id": "job_3",
+                "title": "Onsite Python Developer",
+                "required_skills": ["python"],
+                "preferred_skills": [],
+                "role_category": "backend",
+                "work_mode": "onsite",
+                "location": "coimbatore",
+            },
+        ]
+
+        mock_load_jobs.return_value = jobs
+
+        # Poor ranking: relevance 1 before relevance 3.
+        mock_rank_jobs.return_value = [
+            jobs[0],
+            jobs[1],
+        ]
+
+        candidate = {
+            "candidate_id": "remote_candidate",
+            "profile": {
+                "skills": ["python"],
+                "required_work_mode": "remote",
+            },
+            "relevance": {
+                "job_1": 1,
+                "job_2": 3,
+                "job_3": 3,
+            },
+        }
+
+        benchmark_path = self.create_benchmark([candidate])
+
+        result = evaluate_benchmark(
+            benchmark_path=benchmark_path,
+            k=2,
+            semantic_weight=0.0,
+        )
+
+        candidate_result = result["candidate_results"][0]
+
+        # Ideal ranking includes only eligible jobs:
+        # job_2 (relevance 3), job_1 (relevance 1).
+        ideal_dcg = 7 + 1 / math.log2(3)
+
+        # Actual ranking: job_1 (relevance 1), job_2 (relevance 3).
+        actual_dcg = 1 + 7 / math.log2(3)
+
+        expected_ndcg = actual_dcg / ideal_dcg
+
+        self.assertAlmostEqual(
+            candidate_result["ndcg"],
+            expected_ndcg,
+            places=4,
+        )
+
+        # Verify the onsite job never reached the ranking engine.
+        ranked_input_jobs = mock_rank_jobs.call_args.kwargs["jobs"]
+
+        self.assertEqual(
+            [job["job_id"] for job in ranked_input_jobs],
+            ["job_1", "job_2"],
         )
 
 if __name__ == "__main__":

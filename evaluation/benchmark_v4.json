@@ -1,0 +1,377 @@
+{
+  "benchmark_name": "CareerMatch AI Unseen Jobs V4",
+  "description": "New candidate profiles and unseen synthetic job descriptions. Initial rubric-based relevance judgments. Not an independent real-world evaluation.",
+  "candidates": [
+    {
+      "candidate_id": "B-C501",
+      "profile": {
+        "skills": [
+          "Python",
+          "LLM",
+          "NLP",
+          "Information Retrieval",
+          "Embeddings",
+          "FastAPI"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "AI Engineering",
+          "Search Engineering",
+          "NLP Engineering"
+        ],
+        "preferred_work_modes": [
+          "remote",
+          "hybrid"
+        ]
+      },
+      "relevance": {
+        "N401": 3,
+        "N402": 3,
+        "N403": 2,
+        "N404": 1,
+        "N405": 0,
+        "N406": 1,
+        "N407": 0,
+        "N408": 0,
+        "N409": 0,
+        "N410": 1,
+        "N411": 0,
+        "N412": 1,
+        "N413": 0,
+        "N414": 1,
+        "N415": 1,
+        "N416": 3,
+        "N417": 0,
+        "N418": 1,
+        "N419": 0,
+        "N420": 2
+      }
+    },
+    {
+      "candidate_id": "B-C502",
+      "profile": {
+        "skills": [
+          "Python",
+          "Java",
+          "SQL",
+          "REST APIs",
+          "FastAPI",
+          "Git",
+          "Database Design"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Backend Development",
+          "Software Engineering",
+          "Database Engineering"
+        ],
+        "preferred_work_modes": [
+          "hybrid",
+          "onsite"
+        ]
+      },
+      "relevance": {
+        "N401": 1,
+        "N402": 1,
+        "N403": 1,
+        "N404": 2,
+        "N405": 3,
+        "N406": 3,
+        "N407": 0,
+        "N408": 2,
+        "N409": 0,
+        "N410": 2,
+        "N411": 1,
+        "N412": 1,
+        "N413": 0,
+        "N414": 1,
+        "N415": 0,
+        "N416": 0,
+        "N417": 0,
+        "N418": 1,
+        "N419": 2,
+        "N420": 1
+      }
+    },
+    {
+      "candidate_id": "B-C503",
+      "profile": {
+        "skills": [
+          "JavaScript",
+          "React",
+          "Node.js",
+          "HTML",
+          "CSS",
+          "MongoDB",
+          "REST APIs"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Frontend Development",
+          "Full Stack Development",
+          "Backend Development"
+        ],
+        "preferred_work_modes": [
+          "remote",
+          "hybrid"
+        ]
+      },
+      "relevance": {
+        "N401": 0,
+        "N402": 0,
+        "N403": 0,
+        "N404": 1,
+        "N405": 1,
+        "N406": 0,
+        "N407": 3,
+        "N408": 3,
+        "N409": 0,
+        "N410": 0,
+        "N411": 0,
+        "N412": 1,
+        "N413": 0,
+        "N414": 1,
+        "N415": 0,
+        "N416": 0,
+        "N417": 0,
+        "N418": 1,
+        "N419": 3,
+        "N420": 1
+      }
+    },
+    {
+      "candidate_id": "B-C504",
+      "profile": {
+        "skills": [
+          "SQL",
+          "Statistics",
+          "Power BI",
+          "Excel",
+          "Python",
+          "Data Visualization",
+          "Pandas"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Business Intelligence",
+          "Data Analytics",
+          "Product Analytics"
+        ],
+        "preferred_work_modes": [
+          "onsite",
+          "remote"
+        ],
+        "preferred_locations": [
+          "coimbatore",
+          "chennai"
+        ]
+      },
+      "relevance": {
+        "N401": 0,
+        "N402": 0,
+        "N403": 1,
+        "N404": 1,
+        "N405": 0,
+        "N406": 2,
+        "N407": 0,
+        "N408": 0,
+        "N409": 3,
+        "N410": 2,
+        "N411": 0,
+        "N412": 0,
+        "N413": 0,
+        "N414": 0,
+        "N415": 0,
+        "N416": 1,
+        "N417": 0,
+        "N418": 3,
+        "N419": 0,
+        "N420": 0
+      }
+    },
+    {
+      "candidate_id": "B-C505",
+      "profile": {
+        "skills": [
+          "AWS",
+          "Linux",
+          "Docker",
+          "Terraform",
+          "CI/CD",
+          "Networking",
+          "Python"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Cloud Engineering",
+          "DevOps Engineering",
+          "MLOps Engineering"
+        ],
+        "preferred_work_modes": [
+          "hybrid",
+          "onsite"
+        ]
+      },
+      "relevance": {
+        "N401": 0,
+        "N402": 0,
+        "N403": 1,
+        "N404": 1,
+        "N405": 0,
+        "N406": 0,
+        "N407": 0,
+        "N408": 0,
+        "N409": 0,
+        "N410": 1,
+        "N411": 3,
+        "N412": 3,
+        "N413": 1,
+        "N414": 1,
+        "N415": 0,
+        "N416": 0,
+        "N417": 1,
+        "N418": 0,
+        "N419": 0,
+        "N420": 3
+      }
+    },
+    {
+      "candidate_id": "B-C506",
+      "profile": {
+        "skills": [
+          "Software Testing",
+          "Pytest",
+          "Selenium",
+          "Python",
+          "Web Security",
+          "Cybersecurity",
+          "REST APIs"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Quality Assurance",
+          "Cybersecurity",
+          "Software Engineering"
+        ],
+        "preferred_work_modes": [
+          "remote"
+        ],
+        "required_work_mode": "remote"
+      },
+      "relevance": {
+        "N401": 1,
+        "N402": 1,
+        "N403": 0,
+        "N404": 2,
+        "N405": 0,
+        "N406": 0,
+        "N407": 1,
+        "N408": 1,
+        "N409": 0,
+        "N410": 0,
+        "N411": 0,
+        "N412": 2,
+        "N413": 3,
+        "N414": 3,
+        "N415": 0,
+        "N416": 1,
+        "N417": 0,
+        "N418": 1,
+        "N419": 0,
+        "N420": 0
+      }
+    },
+    {
+      "candidate_id": "B-C507",
+      "profile": {
+        "skills": [
+          "Python",
+          "Computer Vision",
+          "OpenCV",
+          "Deep Learning",
+          "NumPy",
+          "C",
+          "Embedded Systems"
+        ],
+        "experience_level": "intern",
+        "preferred_roles": [
+          "Computer Vision",
+          "Embedded Software",
+          "Machine Learning"
+        ],
+        "preferred_work_modes": [
+          "hybrid",
+          "onsite"
+        ]
+      },
+      "relevance": {
+        "N401": 1,
+        "N402": 0,
+        "N403": 2,
+        "N404": 1,
+        "N405": 0,
+        "N406": 0,
+        "N407": 0,
+        "N408": 0,
+        "N409": 0,
+        "N410": 0,
+        "N411": 0,
+        "N412": 0,
+        "N413": 0,
+        "N414": 1,
+        "N415": 3,
+        "N416": 1,
+        "N417": 3,
+        "N418": 0,
+        "N419": 0,
+        "N420": 1
+      }
+    },
+    {
+      "candidate_id": "B-C508",
+      "profile": {
+        "skills": [
+          "Python",
+          "ETL",
+          "SQL",
+          "Pandas",
+          "NLP",
+          "Data Warehousing",
+          "Linux"
+        ],
+        "experience_level": "junior",
+        "preferred_roles": [
+          "Data Engineering",
+          "NLP Engineering",
+          "Database Engineering"
+        ],
+        "preferred_work_modes": [
+          "hybrid",
+          "remote"
+        ]
+      },
+      "relevance": {
+        "N401": 1,
+        "N402": 1,
+        "N403": 1,
+        "N404": 1,
+        "N405": 0,
+        "N406": 2,
+        "N407": 0,
+        "N408": 0,
+        "N409": 1,
+        "N410": 3,
+        "N411": 1,
+        "N412": 1,
+        "N413": 0,
+        "N414": 0,
+        "N415": 1,
+        "N416": 2,
+        "N417": 0,
+        "N418": 2,
+        "N419": 0,
+        "N420": 1
+      }
+    }
+  ]
+}

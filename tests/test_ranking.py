@@ -9,7 +9,7 @@ class MockEmbeddingModel:
 
     def similarity(self, text1, text2):
         return 0.9
-    
+
 class TestJobRanking(unittest.TestCase):
 
     def setUp(self):
@@ -390,6 +390,35 @@ class TestJobRanking(unittest.TestCase):
             self.assertEqual(breakdown["skill_weight"], 0.80)
             self.assertEqual(breakdown["preference_weight"], 0.20)
             self.assertEqual(breakdown["semantic_weight"], 0.0)
-            
+
+
+    def test_ranked_job_contains_matching_explanation(self):
+        results = rank_jobs(
+            ["Python", "ML", "FastAPI", "SQL"],
+            self.jobs
+        )
+
+        self.assertTrue(results)
+
+        ranked_job = results[0]
+        explanation = ranked_job["explanation"]
+
+        self.assertEqual(
+            explanation["job_id"],
+            ranked_job["job_id"]
+        )
+
+        self.assertTrue(explanation["reasons"])
+
+        self.assertEqual(
+            explanation["matched_required_skills"],
+            ranked_job["matched_required_skills"]
+        )
+
+        self.assertEqual(
+            explanation["score_breakdown"],
+            ranked_job["score_breakdown"]
+        )
+
 if __name__ == "__main__":
     unittest.main()

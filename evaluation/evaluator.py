@@ -4,6 +4,7 @@ from app.candidate import CandidateProfile
 from app.data_loader import load_jobs
 from app.ranking import rank_jobs
 from app.embeddings import SemanticEmbeddingModel
+from app.preferences import evaluate_preferences
 
 from evaluation.metrics import (
     ndcg_at_k,
@@ -70,6 +71,14 @@ def evaluate_benchmark(
                     f"Expected an integer between 0 and 3."
                 )
 
+        # Determine the complete eligible job set using the
+        # same hard-constraint rules as the ranking engine.
+        eligible_jobs = [
+            job
+            for job in jobs
+            if evaluate_preferences(profile, job)["eligible"]
+        ]
+
         missing_judgments = job_ids - set(relevance)
 
         if missing_judgments:
@@ -90,7 +99,7 @@ def evaluate_benchmark(
 
         ranked_jobs = rank_jobs(
             candidate_skills=None,
-            jobs=jobs,
+            jobs=eligible_jobs,
             candidate_profile=profile,
             skill_weight=skill_weight,
             preference_weight=preference_weight,
@@ -98,17 +107,23 @@ def evaluate_benchmark(
             embedding_model=embedding_model
         )
 
+        # Relevance labels for jobs actually returned by the ranking engine.
         ranked_relevances = [
             relevance[job["job_id"]]
             for job in ranked_jobs
         ]
 
-        all_relevances = list(relevance.values())
+        # Relevance labels for ALL eligible jobs, including those
+        # not returned in the ranked results.
+        eligible_relevances = [
+            relevance[job["job_id"]]
+            for job in eligible_jobs
+        ]
 
         ndcg_score = ndcg_at_k(
             ranked_relevances,
             k,
-            ideal_relevances=all_relevances
+            ideal_relevances=eligible_relevances
         )
 
         precision_score = precision_at_k(
@@ -119,7 +134,7 @@ def evaluate_benchmark(
         recall_score = recall_at_k(
             ranked_relevances,
             k,
-            ideal_relevances=all_relevances
+            ideal_relevances=eligible_relevances
         )
 
         candidate_results.append({

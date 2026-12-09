@@ -1,10 +1,23 @@
 
+import argparse
 import json
 from collections import Counter
 
 
 def main():
-    with open("evaluation/benchmark_v3.json", "r") as file:
+    parser = argparse.ArgumentParser(
+        description="Audit relevance labels in a job recommendation benchmark."
+    )
+
+    parser.add_argument(
+        "--benchmark",
+        default="evaluation/benchmark_v3.json",
+        help="Path to benchmark JSON (defaults to benchmark_v3.json)",
+    )
+
+    args = parser.parse_args()
+
+    with open(args.benchmark, "r", encoding="utf-8") as file:
         benchmark = json.load(file)
 
     all_labels = []
@@ -30,7 +43,7 @@ def main():
         })
 
     print("\n========== BENCHMARK AUDIT ==========\n")
-
+    print("Benchmark file:", args.benchmark)
     print("Total candidates:", len(candidate_stats))
     print("Total judgments:", len(all_labels))
 
