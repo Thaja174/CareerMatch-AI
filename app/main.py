@@ -30,7 +30,7 @@ class RecommendationRequest(BaseModel):
 
     required_location: str | None = None
 
-    top_k: int = Field(default=5, ge=0, le=50)
+    top_k: int = Field(default=5, ge=1, le=50)
 
 class CandidateResponse(BaseModel):
     skills: list[str]
