@@ -1,4 +1,4 @@
-
+import numpy as np
 import unittest
 
 from app import candidate
@@ -9,6 +9,19 @@ class MockEmbeddingModel:
 
     def similarity(self, text1, text2):
         return 0.9
+
+class CountingEmbeddingModel:
+
+    def __init__(self):
+        self.encoded_batches = []
+
+    def encode_texts(self, texts):
+        self.encoded_batches.append(texts)
+
+        if "Candidate skills:" in texts[0]:
+            return np.array([[1.0, 0.0]])
+
+        return np.array([[0.9, 0.1]])
 
 class TestJobRanking(unittest.TestCase):
 
@@ -419,6 +432,51 @@ class TestJobRanking(unittest.TestCase):
             explanation["score_breakdown"],
             ranked_job["score_breakdown"]
         )
+
+    def test_candidate_embedding_is_reused_for_all_jobs(self):
+
+        candidate = CandidateProfile(
+            skills=["Python", "SQL"],
+            experience_level="intern",
+            preferred_roles=["Backend Development"]
+        )
+
+        embedding_model = CountingEmbeddingModel()
+
+        results = rank_jobs(
+            candidate_skills=None,
+            jobs=self.jobs,
+            candidate_profile=candidate,
+            skill_weight=0.6,
+            preference_weight=0.2,
+            semantic_weight=0.2,
+            embedding_model=embedding_model
+        )
+
+        # Candidate should be encoded once.
+        self.assertEqual(
+            len(embedding_model.encoded_batches),
+            4
+        )
+
+        # First encoding batch should contain candidate text.
+        self.assertEqual(
+            len(embedding_model.encoded_batches[0]),
+            1
+        )
+
+        self.assertIn(
+            "Candidate skills:",
+            embedding_model.encoded_batches[0][0]
+        )
+
+        # Remaining batches should contain individual job texts.
+        for batch in embedding_model.encoded_batches[1:]:
+            self.assertEqual(len(batch), 1)
+
+        # Every job should receive the expected semantic score.
+        for job in results:
+            self.assertEqual(job["semantic_score"], 0.9)
 
 if __name__ == "__main__":
     unittest.main()

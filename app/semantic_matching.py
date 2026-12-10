@@ -84,19 +84,32 @@ def build_job_text(job: dict) -> str:
 def calculate_semantic_score(
     candidate: CandidateProfile,
     job: dict,
-    embedding_model: SemanticEmbeddingModel
+    embedding_model: SemanticEmbeddingModel,
+    candidate_embedding=None
 ) -> float:
     """
     Calculate semantic similarity between a candidate
     profile and a job.
 
-    Returns a cosine similarity score.
+    Reuses a precomputed candidate embedding when provided.
     """
 
     candidate_text = build_candidate_text(candidate)
     job_text = build_job_text(job)
 
-    return embedding_model.similarity(
-        candidate_text,
-        job_text
+    if candidate_embedding is None:
+        return embedding_model.similarity(
+            candidate_text,
+            job_text
+        )
+
+    job_embedding = embedding_model.encode_texts(
+        [job_text]
+    )[0]
+
+    import numpy as np
+
+    return float(
+        np.dot(candidate_embedding, job_embedding)
     )
+

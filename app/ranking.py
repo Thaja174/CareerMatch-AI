@@ -4,6 +4,7 @@ from app.scoring import score_job
 from app.candidate import CandidateProfile
 from app.preferences import evaluate_preferences
 from app.explanations import explain_recommendation
+from app.semantic_matching import build_candidate_text
 
 def rank_jobs(
     candidate_skills: list[str] | None,
@@ -15,6 +16,8 @@ def rank_jobs(
     semantic_weight: float | None = None,
     embedding_model=None
 ) -> list[dict]:
+
+
 
     # Resolve default ranking configuration.
     # Personalized profiles use hybrid ranking by default.
@@ -85,9 +88,23 @@ def rank_jobs(
         candidate_skills = []
 
     if semantic_weight > 0 and embedding_model is None:
-        from app.embeddings import SemanticEmbeddingModel
+        from app.embeddings import get_embedding_model
 
-        embedding_model = SemanticEmbeddingModel()
+        embedding_model = get_embedding_model()
+
+    candidate_embedding = None
+
+    if semantic_weight > 0 and hasattr(
+        embedding_model,
+        "encode_texts"
+    ):
+        candidate_text = build_candidate_text(
+            candidate_profile
+        )
+
+        candidate_embedding = embedding_model.encode_texts(
+            [candidate_text]
+        )[0]
 
     ranked_jobs = []
 
@@ -128,7 +145,8 @@ def rank_jobs(
             semantic_score = calculate_semantic_score(
                 candidate_profile,
                 job,
-                embedding_model
+                embedding_model,
+                candidate_embedding=candidate_embedding
             )
 
         skill_contribution = (

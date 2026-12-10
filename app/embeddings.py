@@ -1,6 +1,6 @@
 from sentence_transformers import SentenceTransformer
 import numpy as np
-
+from functools import lru_cache
 
 class SemanticEmbeddingModel:
     """
@@ -45,3 +45,20 @@ class SemanticEmbeddingModel:
         )
 
         return float(similarity_score)
+
+@lru_cache(maxsize=1)
+def get_embedding_model(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
+):
+    """
+    Return a cached semantic embedding model.
+
+    The model is initialized only once for a given model name
+    and reused across recommendation requests.
+    """
+
+    return SemanticEmbeddingModel(model_name)
+
+model1 = get_embedding_model()
+model2 = get_embedding_model()
+model1 is model2  # True
