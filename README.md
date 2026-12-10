@@ -141,7 +141,7 @@ The embedding model is cached and candidate embeddings are reused during ranking
 Clone the repository:
 
 ```powershell
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/Thaja174/CareerMatch-AI
 cd CareerMatch-AI
 ```
 
@@ -249,15 +249,20 @@ Run the complete test suite:
 python -m unittest discover -s tests
 ```
 
+
 ### Current Test Status
 
-- 120 tests passing
-- Candidate and job data validation tested
+- 126 automated tests passing
+- Candidate profile and job dataset validation tested
 - Skill matching and preference evaluation tested
 - Semantic matching and embedding behavior tested
 - Ranking and recommendation pipeline tested
 - API validation and response behavior tested
-- Evaluation metrics and explanations tested
+- End-to-end recommendation API integration tested
+- Evaluation metrics and ranking explanations tested
+
+Tests use Python's built-in `unittest` framework.
+
 
 ## Evaluation
 
@@ -298,11 +303,16 @@ See [`evaluation/README.md`](evaluation/README.md) for detailed benchmark design
 - Improve API deployment and operational readiness
 - Explore retrieval and ranking approaches for larger job collections
 
+
 ## Project Status
 
-**Implemented and tested:** Candidate/job processing, skill matching, preference evaluation, semantic similarity, hybrid ranking, explanations, evaluation pipeline, and FastAPI recommendation endpoints.
+**Implemented and tested:** Candidate/job processing, skill matching, preference evaluation, semantic similarity, hybrid ranking, explanations, evaluation pipeline, FastAPI recommendation endpoints, and end-to-end API integration.
 
-**Next focus:** Documentation, repository readiness, further evaluation, and practical deployment improvements.
+**Current milestone:** Functional backend MVP with 126 passing automated tests.
+
+**Known limitations:** Evaluation uses synthetic job listings and relevance labels. Real-world recommendation quality has not yet been established.
+
+**Future work:** Real-world relevance evaluation, expanded job data, feedback-driven personalization, and deployment improvements.
 
 ## License
 
