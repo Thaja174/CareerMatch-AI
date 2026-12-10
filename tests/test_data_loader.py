@@ -66,5 +66,41 @@ class TestDataLoader(unittest.TestCase):
             self.assertEqual(result[0]["job_id"], "J001")
 
 
+    def test_reject_empty_title(self):
+        job = load_jobs()[0].copy()
+        job["title"] = "   "
+
+        with self.assertRaises(ValueError):
+            validate_jobs([job])
+
+    def test_reject_null_description(self):
+        job = load_jobs()[0].copy()
+        job["description"] = None
+
+        with self.assertRaises(ValueError):
+            validate_jobs([job])
+
+    def test_reject_invalid_work_mode(self):
+        job = load_jobs()[0].copy()
+        job["work_mode"] = "flexible"
+
+        with self.assertRaises(ValueError):
+            validate_jobs([job])
+
+    def test_reject_empty_skill(self):
+        job = load_jobs()[0].copy()
+        job["required_skills"] = ["Python", "  "]
+
+        with self.assertRaises(ValueError):
+            validate_jobs([job])
+
+    def test_reject_duplicate_ids_with_whitespace(self):
+        job1 = load_jobs()[0].copy()
+        job2 = job1.copy()
+        job2["job_id"] = " " + job1["job_id"] + " "
+
+        with self.assertRaises(ValueError):
+            validate_jobs([job1, job2])
+
 if __name__ == "__main__":
     unittest.main()

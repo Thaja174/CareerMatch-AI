@@ -23,8 +23,20 @@ REQUIRED_FIELDS = {
     "company"
 }
 
+TEXT_FIELDS = REQUIRED_FIELDS - {
+    "required_skills",
+    "preferred_skills"
+}
+
+VALID_WORK_MODES = {
+    "remote",
+    "hybrid",
+    "onsite"
+}
+
 
 def validate_jobs(jobs: list) -> list[dict]:
+
     if not isinstance(jobs, list):
         raise ValueError("Dataset must contain a list of jobs")
 
@@ -45,31 +57,53 @@ def validate_jobs(jobs: list) -> list[dict]:
                 f"{sorted(missing_fields)}"
             )
 
-        if not isinstance(job["job_id"], str) or not job["job_id"].strip():
+        # Validate required text fields
+        for field in TEXT_FIELDS:
+
+            value = job[field]
+
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(
+                    f"{field} must be a non-empty string "
+                    f"in job at index {index}"
+                )
+
+        # Validate job ID and duplicate IDs
+        job_id = job["job_id"].strip()
+
+        if job_id in job_ids:
             raise ValueError(
-                f"Job at index {index} has an invalid job_id"
+                f"Duplicate job_id: {job_id}"
             )
 
-        if job["job_id"] in job_ids:
+        job_ids.add(job_id)
+
+        # Validate work mode
+        work_mode = job["work_mode"].strip().lower()
+
+        if work_mode not in VALID_WORK_MODES:
             raise ValueError(
-                f"Duplicate job_id: {job['job_id']}"
+                f"Invalid work_mode '{job['work_mode']}' "
+                f"in job {job_id}. Expected remote, hybrid, or onsite"
             )
 
-        job_ids.add(job["job_id"])
-
+        # Validate skill lists
         for field in ["required_skills", "preferred_skills"]:
 
             skills = job[field]
 
             if not isinstance(skills, list):
                 raise ValueError(
-                    f"{field} must be a list in job {job['job_id']}"
+                    f"{field} must be a list in job {job_id}"
                 )
 
-            if not all(isinstance(skill, str) for skill in skills):
+            if not all(
+                isinstance(skill, str) and skill.strip()
+                for skill in skills
+            ):
                 raise ValueError(
-                    f"{field} must contain only strings "
-                    f"in job {job['job_id']}"
+                    f"{field} must contain only non-empty strings "
+                    f"in job {job_id}"
                 )
 
     return jobs
