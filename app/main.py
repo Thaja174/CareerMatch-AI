@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 from app.candidate import CandidateProfile
 from app.recommendations import recommend_jobs
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(
@@ -14,6 +15,13 @@ app = FastAPI(
     version="0.1.0"
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 class RecommendationRequest(BaseModel):
     skills: list[str]
